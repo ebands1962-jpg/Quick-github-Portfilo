@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fasu — Full Stack Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0d;
+      --surface: #111115;
+      --border: #1e1e24;
+      --accent: #7c6bff;
+      --accent2: #ff6bab;
+      --accent3: #6bffc8;
+      --text: #eeeef2;
+      --muted: #6b6b78;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(124,107,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 56px;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(10,10,13,0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 22px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+    }
+    .nav-links { display: flex; gap: 40px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-hire {
+      padding: 9px 22px;
+      background: var(--accent);
+      color: #fff !important;
+      border-radius: 4px;
+      font-size: 12px !important;
+      letter-spacing: 0.05em !important;
+    }
+    .nav-hire:hover { background: #6559e0; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 48px 80px;
+      position: relative;
+    }
+    .hero-inner { max-width: 800px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(124,107,255,0.3);
+      background: rgba(124,107,255,0.08);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 32px;
+    }
+    .dot { width: 6px; height: 6px; background: var(--accent3); border-radius: 50%; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7vw, 96px);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -4px;
+      margin-bottom: 28px;
+    }
+    h1 .name { color: var(--accent); }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 48px;
+      line-height: 1.8;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 30px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #6559e0; transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* STATS BAR */
+    .stats-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: center;
+      background: var(--surface);
+    }
+    .stat-item {
+      padding: 28px 56px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+    /* SECTION COMMONS */
+    section { padding: 120px 56px; position: relative; z-index: 1; }
+    .section-tag {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-tag::before { content: '//'; color: var(--accent2); }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+    }
+    .section-intro { color: var(--muted); max-width: 500px; margin-bottom: 64px; font-size: 14px; }
+
+    /* TIMELINE */
+    .timeline-wrap { max-width: 900px; margin: 0 auto; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+      position: relative;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .tl-year {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 4px;
+      letter-spacing: 0.05em;
+    }
+    .tl-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .tl-place { font-size: 12px; color: var(--accent2); margin-bottom: 12px; letter-spacing: 0.05em; }
+    .tl-desc { color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .project-card:hover { border-color: rgba(124,107,255,0.4); transform: translateY(-4px); }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .project-card:hover::before { opacity: 1; }
+    .project-year { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 16px; }
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .project-desc { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 24px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .project-link {
+      position: absolute;
+      top: 36px; right: 36px;
+      font-size: 18px;
+      color: var(--border);
+      transition: color 0.2s;
+    }
+    .project-card:hover .project-link { color: var(--accent); }
+
+    /* SKILLS */
+    .skills-section { background: var(--surface); }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; max-width: 1100px; margin: 0 auto; }
+    .skill-group h3 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-list { list-style: none; }
+    .skill-list li {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 7px 0;
+    }
+    .skill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+    /* TESTIMONIALS */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; }
+    .testimonial {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+    }
+    .testimonial-quote { font-size: 32px; color: var(--accent); font-family: serif; line-height: 1; margin-bottom: 16px; }
+    .testimonial-text { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+    .testimonial-role { font-size: 11px; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+    .contact-inner h2 { margin-bottom: 16px; }
+    .contact-inner .section-intro { margin: 0 auto 48px; }
+    .contact-email {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(20px, 3vw, 36px);
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -1px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s;
+      margin-bottom: 48px;
+    }
+    .contact-email:hover { border-color: var(--accent); }
+    .social-row { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .social-link {
+      padding: 12px 24px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      transition: all 0.2s;
+    }
+    .social-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(124,107,255,0.06); }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 56px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+      position: relative; z-index: 1;
+    }
+    .footer-copy { display: flex; align-items: center; gap: 8px; }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ANIM */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-inner { animation: fadeUp 0.7s both; }
+
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      section { padding: 80px 24px; }
+      .projects-grid, .testimonials-grid, .skills-grid { grid-template-columns: 1fr; }
+      .stats-bar { flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">fasu.dev</div>
+    <div class="nav-links">
+      <a href="#journey">Journey</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="nav-hire">Hire Me</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <div class="dot"></div>
+        Open to new opportunities
+      </div>
+      <h1><span class="name">Fasu's</span><br>Dev Journey</h1>
+      <p class="hero-sub">
+        Full-stack developer with 6+ years building scalable web apps, APIs, and everything in between. Started coding at 16, never stopped.
+      </p>
+      <div class="hero-btns">
+        <a href="#work" class="btn btn-primary">See My Projects ↗</a>
+        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">6+</div>
+      <div class="stat-lbl">Years Coding</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">40+</div>
+      <div class="stat-lbl">Projects Shipped</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">18</div>
+      <div class="stat-lbl">Happy Clients</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-lbl">Countries Worked In</div>
+    </div>
+  </div>
+
+  <!-- JOURNEY / TIMELINE -->
+  <section id="journey">
+    <div class="section-tag">The Journey</div>
+    <h2>How It All Started</h2>
+    <p class="section-intro">From messing around with HTML in 2019 to shipping full production apps — here's the road so far.</p>
+    <div class="timeline-wrap">
+
+      <div class="timeline-item">
+        <div class="tl-year">2019</div>
+        <div>
+          <div class="tl-title">The Beginning</div>
+          <div class="tl-place">Self-taught · Online</div>
+          <div class="tl-desc">Picked up HTML and CSS watching YouTube tutorials at 2am. Built my first website — a fan page for a game I loved. It was ugly, but it worked. Got hooked immediately. Started learning JavaScript a few months in and built a to-do app that actually saved to localStorage.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-year">2020</div>
+        <div>
+          <div class="tl-title">First Freelance Gig</div>
+          <div class="tl-place">Freelance · Remote</div>
+          <div class="tl-desc">Landed my first paid project — a small business website for a local shop. Made $200 and felt like a millionaire. Started learning React and Node.js around this time. Also built a Discord bot that got 500+ servers using it.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-year">2021</div>
+        <div>
+          <div class="tl-title">Junior Developer</div>
+          <div class="tl-place">StartupXYZ · Contract</div>
+          <div class="tl-desc">Joined a small startup as a junior dev. Worked on their React dashboard and helped migrate their backend from PHP to Node.js. Learned what real production code looks like — messy, but scalable. Stayed for 8 months before going fully freelance.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-year">2022</div>
+        <div>
+          <div class="tl-title">Going Full-Stack</div>
+          <div class="tl-place">Freelance · Remote</div>
+          <div class="tl-desc">Started taking on bigger projects — e-commerce builds, SaaS MVPs, REST and GraphQL APIs. Got comfortable with PostgreSQL, Redis, AWS, and Docker. Built and launched 3 products for clients that went live and actually made money.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-year">2023</div>
+        <div>
+          <div class="tl-title">Senior Freelancer</div>
+          <div class="tl-place">Multiple Clients · Remote</div>
+          <div class="tl-desc">Doubled my rate. Started working with international clients. Architected and led a 4-person dev team on a fintech dashboard project. Contributed to two open-source projects that collectively have 3k+ GitHub stars.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-year">2024–Now</div>
+        <div>
+          <div class="tl-title">Building & Consulting</div>
+          <div class="tl-place">Independent · Worldwide</div>
+          <div class="tl-desc">Currently taking on selected client work while building my own SaaS products. Mentoring junior devs on the side. Still learning every single day — that part never changes.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="work" style="background: var(--surface);">
+    <div class="section-tag">Selected Work</div>
+    <h2>Projects I'm Proud Of</h2>
+    <p class="section-intro">A mix of client work, personal builds, and things that taught me the most.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-year">2022 · Client Project</div>
+        <div class="project-title">TrackFlow</div>
+        <div class="project-desc">A project management SaaS for remote teams. Built the entire frontend and backend from scratch. Supports real-time collaboration via websockets, role-based access, and Stripe billing.</div>
+        <div class="tag-row">
+          <span class="tag">Next.js</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Stripe</span>
+          <span class="tag">Socket.io</span>
+        </div>
+        <div class="project-link">↗</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-year">2021 · Personal Build</div>
+        <div class="project-title">PriceWatcher</div>
+        <div class="project-desc">A product price tracking tool that scrapes retailer sites and emails users when prices drop. Hit 1,200 active users without any marketing. Eventually sold it for a small amount.</div>
+        <div class="tag-row">
+          <span class="tag">Node.js</span>
+          <span class="tag">Puppeteer</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">SendGrid</span>
+        </div>
+        <div class="project-link">↗</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-year">2023 · Client Project</div>
+        <div class="project-title">Finlo Dashboard</div>
+        <div class="project-desc">Analytics and reporting dashboard for a fintech startup. Complex data visualization, CSV export, multi-tenant architecture, and bank-level security. Led a team of 4 to ship this in 3 months.</div>
+        <div class="tag-row">
+          <span class="tag">React</span>
+          <span class="tag">GraphQL</span>
+          <span class="tag">AWS</span>
+          <span class="tag">Recharts</span>
+        </div>
+        <div class="project-link">↗</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-year">2020 · Personal Build</div>
+        <div class="project-title">GuildBot</div>
+        <div class="project-desc">A Discord bot for gaming communities with leveling, economy, moderation, and game stat tracking. Reached 500+ servers organically. Open-sourced and still maintained by a small community.</div>
+        <div class="tag-row">
+          <span class="tag">Node.js</span>
+          <span class="tag">Discord.js</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">Redis</span>
+        </div>
+        <div class="project-link">↗</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-tag">Tech Stack</div>
+    <h2>What I Work With</h2>
+    <p class="section-intro">Tools and technologies I use day-to-day and am genuinely comfortable with.</p>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Frontend</h3>
+        <ul class="skill-list">
+          <li><div class="skill-dot"></div>React / Next.js</li>
+          <li><div class="skill-dot"></div>TypeScript</li>
+          <li><div class="skill-dot"></div>Tailwind CSS</li>
+          <li><div class="skill-dot"></div>Framer Motion</li>
+          <li><div class="skill-dot"></div>HTML / CSS / JS</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Backend</h3>
+        <ul class="skill-list">
+          <li><div class="skill-dot"></div>Node.js / Express</li>
+          <li><div class="skill-dot"></div>REST & GraphQL</li>
+          <li><div class="skill-dot"></div>Python / FastAPI</li>
+          <li><div class="skill-dot"></div>WebSockets</li>
+          <li><div class="skill-dot"></div>Cron Jobs</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Database</h3>
+        <ul class="skill-list">
+          <li><div class="skill-dot"></div>PostgreSQL</li>
+          <li><div class="skill-dot"></div>MongoDB</li>
+          <li><div class="skill-dot"></div>Redis</li>
+          <li><div class="skill-dot"></div>SQLite</li>
+          <li><div class="skill-dot"></div>Prisma ORM</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>DevOps & Tools</h3>
+        <ul class="skill-list">
+          <li><div class="skill-dot"></div>AWS (EC2, S3, Lambda)</li>
+          <li><div class="skill-dot"></div>Docker</li>
+          <li><div class="skill-dot"></div>CI/CD (GitHub Actions)</li>
+          <li><div class="skill-dot"></div>Linux / Bash</li>
+          <li><div class="skill-dot"></div>Figma</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section style="background: var(--surface);">
+    <div class="section-tag">Kind Words</div>
+    <h2>What Clients Say</h2>
+    <p class="section-intro">Honest feedback from people I've worked with.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Fasu delivered the entire dashboard ahead of schedule and the code quality was outstanding. Really rare to find someone who can both architect and execute at this level. Will definitely hire again.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JK</div>
+          <div>
+            <div class="testimonial-name">Jordan Kim</div>
+            <div class="testimonial-role">CEO, Finlo — 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">We brought Fasu in to rescue a project that was going off the rails. He cleaned up the codebase, fixed performance issues, and got us to launch in 6 weeks. Honestly a lifesaver.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MP</div>
+          <div>
+            <div class="testimonial-name">Maya Patel</div>
+            <div class="testimonial-role">CTO, TrackFlow — 2022</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="section-tag" style="justify-content: center;">Contact</div>
+      <h2>Let's Build Something</h2>
+      <p class="section-intro">Whether it's a new project, a quick question, or just want to say hey — my inbox is open.</p>
+      <a href="mailto:fasu@fasu.dev" class="contact-email">fasu@fasu.dev</a>
+      <div class="social-row">
+        <a href="#" class="social-link">GitHub</a>
+        <a href="#" class="social-link">Twitter / X</a>
+        <a href="#" class="social-link">LinkedIn</a>
+        <a href="#" class="social-link">Discord</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-copy">
+      <span class="footer-logo">fasu.dev</span>
+      <span>— Built by hand, no templates.</span>
+    </div>
+    <span>© 2019–2025 Fasu. All rights reserved.</span>
+  </footer>
+
+</body>
+</html>
